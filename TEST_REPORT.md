@@ -11,3 +11,8 @@
 - All 18 existing and added engine test bodies passed in a JavaScript sandbox with deterministic Web Crypto and assertion shims. This verifies the engine logic, not an actual Node/browser/network run.
 - Additional exhaustive bracket/readiness checks passed for all room sizes from 2 to 16, including an offline player blocking kickoff, reconnect and stale draw cancellation.
 - App and portrait scripts parsed without JavaScript syntax errors. Browser integration harness updated for unanimous readiness; the revised browser harness and live multiplayer have not yet been executed here. Photo coverage depends on the separate repository import workflow and must be checked after its execution.
+
+## V2.1 verification
+
+- All 19 engine test bodies passed using the JavaScript sandbox's assertion and deterministic crypto shims, including every room size, curated recognition tiers and unchanged clocks. Verified 93 / 117 / 181 assigned-name pools and 700 total names.
+- Portrait fallback and app JavaScript syntax checked. Online image requests and updated UI require real-browser verification; the local manifest was empty at the time the update was prepared.
