@@ -1,0 +1,6 @@
+# Verification report
+
+- Node.js game-engine tests: 14/14 passed on the final engine, including odd/even brackets, difficulty progression, clock increments, privacy, correct/incorrect guesses, timeout, disconnect and forfeit.
+- Browser integration: a five-player tournament completed four matches and produced a champion using five mobile-sized browser frames and a test-only in-memory network adapter. No JavaScript errors were reported in that successful run. The screenshots are from this test, not a live network session.
+- A subsequent browser run that attempted to additionally exercise automatic timed advancement did not finish before the test execution timeout. Automatic advancement is implemented, but this end-to-end timer path has not been independently verified.
+- Real PeerJS cloud signaling, WebRTC connections across different mobile networks and GitHub Pages deployment have not been tested in this environment. Test these on actual devices before relying on the game for a tournament.
