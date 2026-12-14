@@ -1,23 +1,1767 @@
-/* Curated text-only public figure catalogue. Within each category, names progress from familiar to challenging. */
+/* V2.2: selected recognizable celebrities only; stable IDs retained for existing photos. */
 (function(root){
-const groups=[
-['Tamil cinema',`Vijay|Thalapathy;Rajinikanth|Superstar Thalaivar;Ajith Kumar|Thala AK;Kamal Haasan|Ulaganayagan Kamal Hassan;Suriya|Surya;Dhanush;Vikram|Chiyaan;Sivakarthikeyan|SK;Karthi;Vijay Sethupathi|VJS Makkal Selvan;Nayanthara|Lady Superstar;Trisha Krishnan|Trisha;Samantha Ruth Prabhu|Samantha;Vadivelu|Vaigai Puyal;Santhanam;Vivek|Chinna Kalaivanar;Yogi Babu;Simbu|STR Silambarasan;Anirudh Ravichander|Anirudh;A. R. Rahman|ARR AR Rahman;Prabhu Deva;Arjun Sarja|Action King;Prakash Raj;Vijayakanth|Captain;R. Madhavan|Maddy;Jayam Ravi|Ravi Mohan;Arya;Jiiva|Jeeva;Vishal;Sasikumar;Siddharth;R. Sarathkumar|Sarath Kumar;Sathyaraj;Prabhu;K. S. Ravikumar;Goundamani;Senthil;Soori;Karunas;S. J. Suryah|SJ Surya;Lokesh Kanagaraj;Nelson Dilipkumar;Atlee;Shankar|S Shankar;Mani Ratnam;Vetrimaaran;Pa. Ranjith|Pa Ranjith;Gautham Vasudev Menon|GVM;Keerthy Suresh;Sai Pallavi;Jyothika;Tamannaah Bhatia|Tamanna;Kajal Aggarwal|Kajal;Hansika Motwani;Shruti Haasan;Asin Thottumkal|Asin;Andrea Jeremiah;Aishwarya Rajesh;Priya Bhavani Shankar;Aditi Rao Hydari;Radhika Sarathkumar;Ramya Krishnan;Simran;Meena;Roja;Khushbu Sundar;Devayani;Sneha;Laila;Abhirami;S. A. Chandrasekhar;K. Bhagyaraj;Parthiban|R Parthiepan;Pandiarajan;Nassar;Radha Ravi;M. S. Bhaskar;Thambi Ramaiah;Robo Shankar;Bala|director Bala;Mysskin;Karthik Subbaraj;Mari Selvaraj;H. Vinoth;Ram|director Ram;Ameer Sultan;Seenu Ramasamy;Samuthirakani;Bobby Simha;Kalaiyarasan;Kathir;Arulnithi;Ashok Selvan;Harish Kalyan;Vasanth Ravi;Dushara Vijayan;Ritu Varma;Malavika Mohanan;Regina Cassandra;Aparna Balamurali`],
-['Hollywood',`Robert Downey Jr.|RDJ Iron Man Robert Downey Junior;Tom Cruise;Dwayne Johnson|The Rock;Leonardo DiCaprio|Leo;Brad Pitt;Johnny Depp|Jack Sparrow;Jackie Chan;Will Smith;Keanu Reeves|John Wick;Chris Evans|Captain America;Chris Hemsworth|Thor;Scarlett Johansson|Black Widow;Tom Holland|Spider Man Spiderman;Ryan Reynolds|Deadpool;Hugh Jackman|Wolverine;Arnold Schwarzenegger|Terminator;Sylvester Stallone|Rocky Rambo;Vin Diesel;Jason Statham;Angelina Jolie;Emma Watson;Jennifer Lawrence;Daniel Radcliffe;Morgan Freeman;Samuel L. Jackson;Denzel Washington;Christian Bale;Heath Ledger;Joaquin Phoenix;Henry Cavill;Ben Affleck;Gal Gadot;Margot Robbie;Zendaya;Timothée Chalamet|Timothee Chalamet;Cillian Murphy;Robert Pattinson;Andrew Garfield;Tobey Maguire;Mark Ruffalo;Paul Rudd;Jeremy Renner;Elizabeth Olsen;Benedict Cumberbatch;Tom Hiddleston;Natalie Portman;Anne Hathaway;Emma Stone;Meryl Streep;Julia Roberts;Sandra Bullock;Nicole Kidman;Kate Winslet;Halle Berry;Charlize Theron;Matt Damon;George Clooney;Bruce Willis;Nicolas Cage;Jim Carrey;Adam Sandler;Steve Carell;Kevin Hart;Michael B. Jordan;Idris Elba;Pedro Pascal;Oscar Isaac;Rami Malek;Jake Gyllenhaal;Michael Fassbender;Benedict Wong;Mahershala Ali;Tilda Swinton;Saoirse Ronan;Florence Pugh;Anya Taylor-Joy;Lupita Nyong'o;Dev Patel;Daniel Kaluuya;Willem Dafoe`],
-['Bollywood',`Shah Rukh Khan|SRK King Khan Shahrukh;Salman Khan|Bhai;Aamir Khan;Akshay Kumar;Amitabh Bachchan|Big B;Hrithik Roshan;Ranbir Kapoor;Ranveer Singh;Deepika Padukone;Alia Bhatt;Priyanka Chopra Jonas|Priyanka Chopra PC;Katrina Kaif;Kareena Kapoor Khan|Bebo;Anushka Sharma;Ajay Devgn|Ajay Devgan;Varun Dhawan;Shahid Kapoor;Saif Ali Khan;Sanjay Dutt;Sunny Deol;Bobby Deol;John Abraham;Tiger Shroff;Kartik Aaryan;Kiara Advani;Shraddha Kapoor;Kriti Sanon;Sara Ali Khan;Janhvi Kapoor;Disha Patani;Anil Kapoor;Jackie Shroff;Abhishek Bachchan;Rani Mukerji;Kajol;Madhuri Dixit;Sridevi;Aishwarya Rai Bachchan;Rekha;Hema Malini;Dharmendra;Rajesh Khanna;Rishi Kapoor;Irrfan Khan;Nawazuddin Siddiqui;Manoj Bajpayee;Pankaj Tripathi;Rajkummar Rao;Ayushmann Khurrana;Vicky Kaushal;Sidharth Malhotra;Randeep Hooda;Kay Kay Menon|KK Menon;Tabu;Vidya Balan;Kangana Ranaut;Taapsee Pannu;Bhumi Pednekar;Sanya Malhotra;Shefali Shah`],
-['Football',`Cristiano Ronaldo|CR7 Cristiano Ronaldo dos Santos Aveiro;Lionel Messi|Leo LM10;Neymar|Neymar Jr;Kylian Mbappé|Mbappe;Erling Haaland;Mohamed Salah|Mo Salah;David Beckham;Pelé|Pele;Diego Maradona;Ronaldinho;Zinedine Zidane|Zizou;Ronaldo Nazário|R9 Brazilian Ronaldo;Luka Modrić|Modric;Karim Benzema;Sergio Ramos;Andrés Iniesta|Andres Iniesta;Xavi Hernández|Xavi;Luis Suárez|Luis Suarez;Robert Lewandowski;Kevin De Bruyne|KDB;Harry Kane;Son Heung-min|Son Heung Min;Eden Hazard;Gareth Bale;Antoine Griezmann;Paul Pogba;Bruno Fernandes;Vinícius Júnior|Vini Jr Vinicius;Jude Bellingham;Lamine Yamal;Phil Foden;Bukayo Saka;Rodri|Rodrigo Hernandez;Virgil van Dijk;Alisson Becker;Manuel Neuer;Thibaut Courtois;Gianluigi Buffon;Iker Casillas;Francesco Totti;Andrea Pirlo;Paolo Maldini;Thierry Henry;Didier Drogba;Samuel Eto'o;Yaya Touré|Yaya Toure;Sadio Mané|Sadio Mane;Riyad Mahrez;Miroslav Klose;Bastian Schweinsteiger;Toni Kroos;Thomas Müller|Thomas Muller;Mesut Özil|Mesut Ozil;Marco Reus;Ángel Di María|Angel Di Maria;Edinson Cavani;Sergio Agüero|Sergio Aguero;Javier Zanetti;Johan Cruyff;Dennis Bergkamp`],
-['Cricket',`Virat Kohli|King Kohli VK;MS Dhoni|Mahendra Singh Dhoni Thala MSD Mahi;Sachin Tendulkar|Master Blaster;Rohit Sharma|Hitman;Jasprit Bumrah;Hardik Pandya;Ravindra Jadeja|Jaddu;Ravichandran Ashwin|R Ashwin;Yuvraj Singh;Suresh Raina;AB de Villiers|ABD Mr 360;Chris Gayle|Universe Boss;Babar Azam;Shahid Afridi;Rashid Khan;David Warner;Steve Smith;Pat Cummins;Ben Stokes;Joe Root;Kane Williamson;Shubman Gill;Rishabh Pant;KL Rahul|K L Rahul;Suryakumar Yadav|SKY;Yashasvi Jaiswal;Gautam Gambhir;Virender Sehwag;Rahul Dravid;Sourav Ganguly|Dada;Anil Kumble;Kapil Dev;Harbhajan Singh;Zaheer Khan;Irfan Pathan;Mohammed Shami;Mohammed Siraj;Kuldeep Yadav;Axar Patel;Sanju Samson;Ruturaj Gaikwad;Shreyas Iyer;Jos Buttler;Jofra Archer;Trent Boult;Mitchell Starc;Glenn Maxwell;Faf du Plessis;Kagiso Rabada;Quinton de Kock;Kumar Sangakkara;Mahela Jayawardene;Muttiah Muralitharan;Lasith Malinga;Wasim Akram;Waqar Younis;Brian Lara;Ricky Ponting;Shane Warne;Jacques Kallis`],
-['Other Indian cinema',`Prabhas|Baahubali;Allu Arjun|Bunny Pushpa;Ram Charan;N. T. Rama Rao Jr.|Jr NTR Junior NTR;Mahesh Babu;Chiranjeevi;Pawan Kalyan;Yash|Rocky Bhai;Mohanlal|Lalettan;Mammootty;Dulquer Salmaan|DQ;Fahadh Faasil|FaFa;Nani;Rashmika Mandanna;Anushka Shetty;S. S. Rajamouli|SS Rajamouli;Vijay Deverakonda;Ravi Teja;Nagarjuna Akkineni;Venkatesh Daggubati;Naga Chaitanya;Rana Daggubati;Nandamuri Balakrishna|Balayya;Puneeth Rajkumar|Appu;Kiccha Sudeep|Sudeep;Rakshit Shetty;Rishab Shetty;Upendra;Prithviraj Sukumaran;Tovino Thomas;Nivin Pauly;Asif Ali;Dileep;Suresh Gopi;Jayaram;Kunchacko Boban;Nazriya Nazim;Manju Warrier;Parvathy Thiruvothu;Nithya Menen;Samyuktha Menon;Anupama Parameswaran;Kalyani Priyadarshan;Akhil Akkineni;Nikhil Siddhartha;Sree Vishnu;Adivi Sesh;Satyadev Kancharana;Unni Mukundan;Shane Nigam`],
-['Other sports',`Lewis Hamilton|LH44;Max Verstappen|MV33;Michael Schumacher|Schumi;Usain Bolt;Michael Jordan|MJ;LeBron James|King James;Roger Federer;Rafael Nadal|Rafa;Novak Djokovic;Serena Williams;Mike Tyson;Muhammad Ali;Conor McGregor;Khabib Nurmagomedov;John Cena;Roman Reigns;The Undertaker|Mark Calaway;Brock Lesnar;PV Sindhu|P V Sindhu;Neeraj Chopra;Charles Leclerc;Fernando Alonso;Sebastian Vettel;Lando Norris;Carlos Sainz Jr.|Carlos Sainz;Ayrton Senna;Valentino Rossi;Magnus Carlsen;Viswanathan Anand|Vishy Anand;D. Gukesh|Gukesh Dommaraju`],
-['Science and invention',`Albert Einstein;Isaac Newton;Thomas Edison;Nikola Tesla;Stephen Hawking;A. P. J. Abdul Kalam|APJ Abdul Kalam;Galileo Galilei;Charles Darwin;Marie Curie;Alexander Graham Bell;Archimedes;C. V. Raman|CV Raman;Srinivasa Ramanujan;Aryabhata;Louis Pasteur;James Clerk Maxwell;Michael Faraday;Niels Bohr;Richard Feynman;Homi J. Bhabha|Homi Bhabha`],
-['Historical and public figures',`Mahatma Gandhi|Gandhi;Nelson Mandela;Abraham Lincoln;Martin Luther King Jr.|MLK;B. R. Ambedkar|BR Ambedkar;Jawaharlal Nehru;Subhas Chandra Bose|Netaji;Mother Teresa;Queen Elizabeth II;Napoleon Bonaparte;Alexander the Great;Julius Caesar;Rani Lakshmibai|Jhansi Rani;Bhagat Singh;K. Kamaraj|Kamarajar;Periyar E. V. Ramasamy|Periyar;Sardar Vallabhbhai Patel;Cleopatra;Florence Nightingale;Socrates`],
-['Music and entertainment',`Michael Jackson|MJ King of Pop;Taylor Swift;Justin Bieber;Ed Sheeran;Beyoncé|Beyonce;Rihanna;Eminem|Slim Shady Marshall Mathers;Shakira;Adele;Bruno Mars;Lady Gaga;Billie Eilish;The Weeknd|Abel Tesfaye;Ilaiyaraaja|Ilayaraja;S. P. Balasubrahmanyam|SPB;Shreya Ghoshal;Arijit Singh;Sid Sriram;Harris Jayaraj;Yuvan Shankar Raja|Yuvan U1`]
+const people=[
+  {
+    "id": "1-1",
+    "name": "Vijay",
+    "aliases": "Thalapathy",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-2",
+    "name": "Rajinikanth",
+    "aliases": "Superstar Thalaivar",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-3",
+    "name": "Ajith Kumar",
+    "aliases": "Thala AK",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-4",
+    "name": "Kamal Haasan",
+    "aliases": "Ulaganayagan Kamal Hassan",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-5",
+    "name": "Suriya",
+    "aliases": "Surya",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-6",
+    "name": "Dhanush",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-7",
+    "name": "Vikram",
+    "aliases": "Chiyaan",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-8",
+    "name": "Sivakarthikeyan",
+    "aliases": "SK",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-9",
+    "name": "Karthi",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-10",
+    "name": "Vijay Sethupathi",
+    "aliases": "VJS Makkal Selvan",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-11",
+    "name": "Nayanthara",
+    "aliases": "Lady Superstar",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-12",
+    "name": "Trisha Krishnan",
+    "aliases": "Trisha",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-13",
+    "name": "Samantha Ruth Prabhu",
+    "aliases": "Samantha",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-14",
+    "name": "Vadivelu",
+    "aliases": "Vaigai Puyal",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-15",
+    "name": "Santhanam",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-16",
+    "name": "Vivek",
+    "aliases": "Chinna Kalaivanar",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-17",
+    "name": "Yogi Babu",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-18",
+    "name": "Simbu",
+    "aliases": "STR Silambarasan",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-49",
+    "name": "Keerthy Suresh",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-50",
+    "name": "Sai Pallavi",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-51",
+    "name": "Jyothika",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-52",
+    "name": "Tamannaah Bhatia",
+    "aliases": "Tamanna",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-101",
+    "name": "M. G. Ramachandran",
+    "aliases": "MGR",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-102",
+    "name": "Sivaji Ganesan",
+    "aliases": "Nadigar Thilagam",
+    "category": "Tamil cinema",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "1-21",
+    "name": "Prabhu Deva",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-22",
+    "name": "Arjun Sarja",
+    "aliases": "Action King",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-23",
+    "name": "Prakash Raj",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-24",
+    "name": "Vijayakanth",
+    "aliases": "Captain",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-25",
+    "name": "R. Madhavan",
+    "aliases": "Maddy",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-26",
+    "name": "Jayam Ravi",
+    "aliases": "Ravi Mohan",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-27",
+    "name": "Arya",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-28",
+    "name": "Jiiva",
+    "aliases": "Jeeva",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-29",
+    "name": "Vishal",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-33",
+    "name": "Sathyaraj",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-36",
+    "name": "Goundamani",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-37",
+    "name": "Senthil",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-38",
+    "name": "Soori",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-40",
+    "name": "S. J. Suryah",
+    "aliases": "SJ Surya",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-53",
+    "name": "Kajal Aggarwal",
+    "aliases": "Kajal",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-54",
+    "name": "Hansika Motwani",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-55",
+    "name": "Shruti Haasan",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-56",
+    "name": "Asin Thottumkal",
+    "aliases": "Asin",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-62",
+    "name": "Ramya Krishnan",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-63",
+    "name": "Simran",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-64",
+    "name": "Meena",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-106",
+    "name": "Kovai Sarala",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-31",
+    "name": "Siddharth",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-34",
+    "name": "Prabhu",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "1-30",
+    "name": "Sasikumar",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-32",
+    "name": "R. Sarathkumar",
+    "aliases": "Sarath Kumar",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-39",
+    "name": "Karunas",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-57",
+    "name": "Andrea Jeremiah",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-58",
+    "name": "Aishwarya Rajesh",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-61",
+    "name": "Radhika Sarathkumar",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-72",
+    "name": "K. Bhagyaraj",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-73",
+    "name": "Parthiban",
+    "aliases": "R Parthiepan",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-88",
+    "name": "Samuthirakani",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-89",
+    "name": "Bobby Simha",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-103",
+    "name": "Gemini Ganesan",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-105",
+    "name": "Manorama",
+    "aliases": "Aachi",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-107",
+    "name": "T. R. Rajendar",
+    "aliases": "TR",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-66",
+    "name": "Khushbu Sundar",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-68",
+    "name": "Sneha",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-67",
+    "name": "Devayani",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-75",
+    "name": "Nassar",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-69",
+    "name": "Laila",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-65",
+    "name": "Roja",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "1-35",
+    "name": "K. S. Ravikumar",
+    "aliases": "",
+    "category": "Tamil cinema",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-1",
+    "name": "Robert Downey Jr.",
+    "aliases": "RDJ Iron Man Robert Downey Junior",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-2",
+    "name": "Tom Cruise",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-3",
+    "name": "Dwayne Johnson",
+    "aliases": "The Rock",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-4",
+    "name": "Leonardo DiCaprio",
+    "aliases": "Leo",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-6",
+    "name": "Johnny Depp",
+    "aliases": "Jack Sparrow",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-7",
+    "name": "Jackie Chan",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-8",
+    "name": "Will Smith",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-9",
+    "name": "Keanu Reeves",
+    "aliases": "John Wick",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-10",
+    "name": "Chris Evans",
+    "aliases": "Captain America",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-11",
+    "name": "Chris Hemsworth",
+    "aliases": "Thor",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-13",
+    "name": "Tom Holland",
+    "aliases": "Spider Man Spiderman",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-16",
+    "name": "Arnold Schwarzenegger",
+    "aliases": "Terminator",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-17",
+    "name": "Sylvester Stallone",
+    "aliases": "Rocky Rambo",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-19",
+    "name": "Jason Statham",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-14",
+    "name": "Ryan Reynolds",
+    "aliases": "Deadpool",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-15",
+    "name": "Hugh Jackman",
+    "aliases": "Wolverine",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-12",
+    "name": "Scarlett Johansson",
+    "aliases": "Black Widow",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-18",
+    "name": "Vin Diesel",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-5",
+    "name": "Brad Pitt",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-21",
+    "name": "Emma Watson",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "2-20",
+    "name": "Angelina Jolie",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-23",
+    "name": "Daniel Radcliffe",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-24",
+    "name": "Morgan Freeman",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-27",
+    "name": "Christian Bale",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-30",
+    "name": "Henry Cavill",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-32",
+    "name": "Gal Gadot",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-36",
+    "name": "Cillian Murphy",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-38",
+    "name": "Andrew Garfield",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-39",
+    "name": "Tobey Maguire",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-81",
+    "name": "Tom Hanks",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-60",
+    "name": "Jim Carrey",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-40",
+    "name": "Mark Ruffalo",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-44",
+    "name": "Benedict Cumberbatch",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-45",
+    "name": "Tom Hiddleston",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-43",
+    "name": "Elizabeth Olsen",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-1",
+    "name": "Chris Pratt",
+    "aliases": "Star Lord Starlord",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-2",
+    "name": "Chadwick Boseman",
+    "aliases": "Black Panther TChalla",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-41",
+    "name": "Paul Rudd",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-42",
+    "name": "Jeremy Renner",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-3",
+    "name": "Brie Larson",
+    "aliases": "Captain Marvel",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-37",
+    "name": "Robert Pattinson",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-58",
+    "name": "Bruce Willis",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "2-22",
+    "name": "Jennifer Lawrence",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-25",
+    "name": "Samuel L. Jackson",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-26",
+    "name": "Denzel Washington",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-28",
+    "name": "Heath Ledger",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-29",
+    "name": "Joaquin Phoenix",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-31",
+    "name": "Ben Affleck",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-33",
+    "name": "Margot Robbie",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-34",
+    "name": "Zendaya",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-46",
+    "name": "Natalie Portman",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-47",
+    "name": "Anne Hathaway",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-48",
+    "name": "Emma Stone",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-53",
+    "name": "Kate Winslet",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-56",
+    "name": "Matt Damon",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-59",
+    "name": "Nicolas Cage",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-61",
+    "name": "Adam Sandler",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-85",
+    "name": "Daniel Craig",
+    "aliases": "James Bond",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-84",
+    "name": "Harrison Ford",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-82",
+    "name": "Al Pacino",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-83",
+    "name": "Robert De Niro",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-94",
+    "name": "Anthony Mackie",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-95",
+    "name": "Don Cheadle",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-64",
+    "name": "Michael B. Jordan",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-87",
+    "name": "Liam Neeson",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "2-66",
+    "name": "Pedro Pascal",
+    "aliases": "",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-4",
+    "name": "Jack Black",
+    "aliases": "Kung Fu Panda",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-5",
+    "name": "Jason Momoa",
+    "aliases": "Aquaman",
+    "category": "Hollywood",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-1",
+    "name": "Virat Kohli",
+    "aliases": "King Kohli VK",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-2",
+    "name": "MS Dhoni",
+    "aliases": "Mahendra Singh Dhoni Thala MSD Mahi",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-3",
+    "name": "Sachin Tendulkar",
+    "aliases": "Master Blaster",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-4",
+    "name": "Rohit Sharma",
+    "aliases": "Hitman",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-5",
+    "name": "Jasprit Bumrah",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-6",
+    "name": "Hardik Pandya",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-7",
+    "name": "Ravindra Jadeja",
+    "aliases": "Jaddu",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-8",
+    "name": "Ravichandran Ashwin",
+    "aliases": "R Ashwin",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-9",
+    "name": "Yuvraj Singh",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-10",
+    "name": "Suresh Raina",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-11",
+    "name": "AB de Villiers",
+    "aliases": "ABD Mr 360",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-12",
+    "name": "Chris Gayle",
+    "aliases": "Universe Boss",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-22",
+    "name": "Shubman Gill",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-23",
+    "name": "Rishabh Pant",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-24",
+    "name": "KL Rahul",
+    "aliases": "K L Rahul",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-25",
+    "name": "Suryakumar Yadav",
+    "aliases": "SKY",
+    "category": "Cricket",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "5-27",
+    "name": "Gautam Gambhir",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-28",
+    "name": "Virender Sehwag",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-29",
+    "name": "Rahul Dravid",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-30",
+    "name": "Sourav Ganguly",
+    "aliases": "Dada",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-31",
+    "name": "Anil Kumble",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-32",
+    "name": "Kapil Dev",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-33",
+    "name": "Harbhajan Singh",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-36",
+    "name": "Mohammed Shami",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-37",
+    "name": "Mohammed Siraj",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-40",
+    "name": "Sanju Samson",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-41",
+    "name": "Ruturaj Gaikwad",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-42",
+    "name": "Shreyas Iyer",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-26",
+    "name": "Yashasvi Jaiswal",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-62",
+    "name": "Shikhar Dhawan",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-63",
+    "name": "Dinesh Karthik",
+    "aliases": "DK",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-16",
+    "name": "David Warner",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-17",
+    "name": "Steve Smith",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-18",
+    "name": "Pat Cummins",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-19",
+    "name": "Ben Stokes",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-21",
+    "name": "Kane Williamson",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-47",
+    "name": "Glenn Maxwell",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-54",
+    "name": "Lasith Malinga",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-15",
+    "name": "Rashid Khan",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "5-34",
+    "name": "Zaheer Khan",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-35",
+    "name": "Irfan Pathan",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-38",
+    "name": "Kuldeep Yadav",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-39",
+    "name": "Axar Patel",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-78",
+    "name": "Ishan Kishan",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-79",
+    "name": "Rinku Singh",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-80",
+    "name": "Arshdeep Singh",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-81",
+    "name": "Bhuvneshwar Kumar",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-58",
+    "name": "Ricky Ponting",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-59",
+    "name": "Shane Warne",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-61",
+    "name": "Sunil Gavaskar",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-64",
+    "name": "Shoaib Akhtar",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-65",
+    "name": "Brett Lee",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-68",
+    "name": "Andre Russell",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-13",
+    "name": "Babar Azam",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-43",
+    "name": "Jos Buttler",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-45",
+    "name": "Trent Boult",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-46",
+    "name": "Mitchell Starc",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-48",
+    "name": "Faf du Plessis",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-51",
+    "name": "Kumar Sangakkara",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-57",
+    "name": "Brian Lara",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "5-20",
+    "name": "Joe Root",
+    "aliases": "",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-6",
+    "name": "Smriti Mandhana",
+    "aliases": "Smriti",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-7",
+    "name": "Mithali Raj",
+    "aliases": "Mithali",
+    "category": "Cricket",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-8",
+    "name": "Elon Musk",
+    "aliases": "Tesla SpaceX X",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-9",
+    "name": "Ratan Tata",
+    "aliases": "Tata",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-10",
+    "name": "Bill Gates",
+    "aliases": "Microsoft",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-11",
+    "name": "Mukesh Ambani",
+    "aliases": "Reliance Jio Ambani",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-12",
+    "name": "Mark Zuckerberg",
+    "aliases": "Facebook Meta Zuck",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-13",
+    "name": "Jeff Bezos",
+    "aliases": "Amazon",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-14",
+    "name": "Steve Jobs",
+    "aliases": "Apple",
+    "category": "Business figures",
+    "tier": 0,
+    "playTier": 0
+  },
+  {
+    "id": "11-15",
+    "name": "Gautam Adani",
+    "aliases": "Adani",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-16",
+    "name": "Sundar Pichai",
+    "aliases": "Google Alphabet",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-17",
+    "name": "Warren Buffett",
+    "aliases": "Berkshire",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-18",
+    "name": "Anand Mahindra",
+    "aliases": "Mahindra",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-19",
+    "name": "Jack Ma",
+    "aliases": "Alibaba",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-20",
+    "name": "Tim Cook",
+    "aliases": "Apple",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-21",
+    "name": "Satya Nadella",
+    "aliases": "Microsoft",
+    "category": "Business figures",
+    "tier": 1,
+    "playTier": 1
+  },
+  {
+    "id": "11-22",
+    "name": "Larry Page",
+    "aliases": "Google",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-23",
+    "name": "Sergey Brin",
+    "aliases": "Google",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-24",
+    "name": "N. R. Narayana Murthy",
+    "aliases": "NR Narayana Murthy Infosys",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-25",
+    "name": "Azim Premji",
+    "aliases": "Wipro",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-26",
+    "name": "Shiv Nadar",
+    "aliases": "HCL",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-27",
+    "name": "Jensen Huang",
+    "aliases": "NVIDIA",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  },
+  {
+    "id": "11-28",
+    "name": "Richard Branson",
+    "aliases": "Virgin",
+    "category": "Business figures",
+    "tier": 2,
+    "playTier": 2
+  }
 ];
-const extraGroups=["M. G. Ramachandran|MGR;Sivaji Ganesan|Nadigar Thilagam;Gemini Ganesan;Savitri;Manorama|Aachi;Kovai Sarala;T. R. Rajendar|TR;K. Balachander;Bharathiraja;M. R. Radha;K. R. Vijaya;Padmini|Padmini actress;S. S. Rajendran;Balu Mahendra;S. P. Muthuraman;J. Mahendran|Mahendran director;Sowcar Janaki;Delhi Ganesh;Vennira Aadai Moorthy;Ramesh Khanna","Tom Hanks;Al Pacino;Robert De Niro;Harrison Ford;Daniel Craig|James Bond;Anthony Hopkins;Liam Neeson;Pierce Brosnan;Russell Crowe;Ewan McGregor;Hugh Grant;Gary Oldman;Alan Rickman;Anthony Mackie;Don Cheadle;Colin Farrell;Colin Firth;Daisy Ridley;John Boyega;Christoph Waltz","Govinda;Mithun Chakraborty;Sushant Singh Rajput|SSR;Arjun Kapoor;Emraan Hashmi;Riteish Deshmukh|Ritesh Deshmukh;Sonakshi Sinha;Jacqueline Fernandez;Parineeti Chopra;Preity Zinta;Karisma Kapoor;Shilpa Shetty;Juhi Chawla;Raveena Tandon;Urmila Matondkar;Johnny Lever;Paresh Rawal;Boman Irani;Anupam Kher;Om Puri","Kaká|Kaka;Wayne Rooney;Roberto Carlos;Fernando Torres;Luis Figo|Luís Figo;Steven Gerrard;Frank Lampard;Arjen Robben;Robin van Persie;David Villa;Sergio Busquets;Gerard Piqué|Gerard Pique;Carles Puyol;Cafu;Rivaldo;Romário|Romario;Roberto Baggio;Alessandro Del Piero;Fabio Cannavaro;Alessandro Nesta;John Terry;Rio Ferdinand;Alan Shearer;Michael Owen;Gary Lineker;Marcus Rashford;Jack Grealish;Declan Rice;Cole Palmer;Raheem Sterling;Trent Alexander-Arnold|TAA;Christian Pulisic;Achraf Hakimi;Victor Osimhen;Khvicha Kvaratskhelia;Bernardo Silva;João Félix|Joao Felix;João Cancelo|Joao Cancelo;Diogo Jota;Rúben Dias|Ruben Dias;David Silva;Cesc Fàbregas|Cesc Fabregas;Jordi Alba;Raúl González|Raul Gonzalez;Pepe|Kepler Laveran;Rui Costa;Deco;Luís Nani|Nani;Ricardo Quaresma;João Palhinha|Joao Palhinha;Fábio Coentrão|Fabio Coentrao;Fernando Hierro;Wesley Sneijder;Ruud van Nistelrooy;Edwin van der Sar;Patrick Kluivert;Filippo Inzaghi;Gianfranco Zola;Ollie Watkins;Jadon Sancho","Sunil Gavaskar;Shikhar Dhawan;Dinesh Karthik|DK;Shoaib Akhtar;Brett Lee;Adam Gilchrist;Dale Steyn;Andre Russell;Kieron Pollard;Dwayne Bravo;Sunil Narine;Shakib Al Hasan;Shaheen Shah Afridi;Mohammad Rizwan;V. V. S. Laxman|VVS Laxman;Ajinkya Rahane;Cheteshwar Pujara;Ishan Kishan;Rinku Singh;Arshdeep Singh;Bhuvneshwar Kumar;Ishant Sharma;Umesh Yadav;Nicholas Pooran;Mustafizur Rahman;Imran Khan;Matthew Hayden;Ambati Rayudu;Robin Uthappa;Yusuf Pathan;Prithvi Shaw;Tilak Varma;Abhishek Sharma;Varun Chakravarthy;Washington Sundar;Sandeep Sharma;Mohit Sharma;Haris Rauf;Naseem Shah;Javed Miandad","N. T. Rama Rao|NTR senior;Rajkumar|Dr Rajkumar Kannada actor;Akkineni Nageswara Rao|ANR;Krishna|Ghattamaneni Krishna;Vishnuvardhan|Kannada actor;Ambareesh;Krishnam Raju;Sobhan Babu;Jagathy Sreekumar;Thilakan","Michael Phelps;Simone Biles;Carlos Alcaraz;Kimi Räikkönen|Kimi Raikkonen Iceman;Oscar Piastri;George Russell;Marc Márquez|Marc Marquez;Nico Rosberg;Jenson Button;Katie Ledecky","Alan Turing;Ada Lovelace;Rosalind Franklin;Satyendra Nath Bose;Katherine Johnson","Winston Churchill;Ashoka|Ashoka the Great;Akbar|Akbar the Great;Velu Nachiyar|Rani Velu Nachiyar;Martin Luther","Ariana Grande;Dua Lipa;Selena Gomez;Harry Styles;Freddie Mercury;John Lennon;Bob Marley;Lata Mangeshkar;K. S. Chithra|KS Chitra;Devi Sri Prasad|DSP"];
-const people=groups.flatMap(([category,raw],g)=>{const original=raw.split(';'),extra=extraGroups[g].split(';'),rows=original.concat(extra);return rows.map((line,i)=>{const [name,aliases='']=line.split('|');return {id:`${g+1}-${i+1}`,name,aliases,category,tier:Math.min(3,Math.floor(i<original.length?i*4/original.length:(i-original.length)*4/extra.length))};});});
-// Recognition pools curated for casual Tamil/Indian and international sports/movie fans.
-const recognitionPools=[["Vijay","Rajinikanth","Ajith Kumar","Kamal Haasan","Suriya","Dhanush","Vikram","Sivakarthikeyan","Karthi","Vijay Sethupathi","Nayanthara","Trisha Krishnan","Samantha Ruth Prabhu","Vadivelu","Santhanam","Vivek","Yogi Babu","Simbu","Anirudh Ravichander","A. R. Rahman","Keerthy Suresh","Sai Pallavi","Jyothika","Tamannaah Bhatia","Lokesh Kanagaraj","Atlee","M. G. Ramachandran","Sivaji Ganesan","Robert Downey Jr.","Tom Cruise","Dwayne Johnson","Leonardo DiCaprio","Johnny Depp","Jackie Chan","Will Smith","Keanu Reeves","Chris Evans","Chris Hemsworth","Tom Holland","Arnold Schwarzenegger","Sylvester Stallone","Jason Statham","Shah Rukh Khan","Salman Khan","Aamir Khan","Akshay Kumar","Amitabh Bachchan","Hrithik Roshan","Deepika Padukone","Cristiano Ronaldo","Lionel Messi","Neymar","Kylian Mbappé","Erling Haaland","David Beckham","Pelé","Diego Maradona","Ronaldinho","Virat Kohli","MS Dhoni","Sachin Tendulkar","Rohit Sharma","Jasprit Bumrah","Hardik Pandya","Ravindra Jadeja","Ravichandran Ashwin","Yuvraj Singh","Suresh Raina","AB de Villiers","Chris Gayle","Prabhas","Allu Arjun","Ram Charan","N. T. Rama Rao Jr.","Yash","Rashmika Mandanna","S. S. Rajamouli","Lewis Hamilton","Max Verstappen","Michael Schumacher","Usain Bolt","John Cena","Roman Reigns","Albert Einstein","Isaac Newton","A. P. J. Abdul Kalam","Mahatma Gandhi","B. R. Ambedkar","Michael Jackson","Taylor Swift","Justin Bieber","Ilaiyaraaja","S. P. Balasubrahmanyam"],["Prabhu Deva","Arjun Sarja","Prakash Raj","Vijayakanth","R. Madhavan","Jayam Ravi","Arya","Jiiva","Vishal","Sathyaraj","Goundamani","Senthil","Soori","S. J. Suryah","Nelson Dilipkumar","Shankar","Mani Ratnam","Vetrimaaran","Kajal Aggarwal","Hansika Motwani","Shruti Haasan","Asin Thottumkal","Ramya Krishnan","Simran","Meena","Kovai Sarala","Brad Pitt","Scarlett Johansson","Ryan Reynolds","Hugh Jackman","Vin Diesel","Angelina Jolie","Emma Watson","Daniel Radcliffe","Morgan Freeman","Christian Bale","Henry Cavill","Gal Gadot","Cillian Murphy","Andrew Garfield","Tobey Maguire","Tom Hanks","Jim Carrey","Ranbir Kapoor","Ranveer Singh","Alia Bhatt","Priyanka Chopra Jonas","Katrina Kaif","Kareena Kapoor Khan","Sanjay Dutt","Aishwarya Rai Bachchan","Mohamed Salah","Zinedine Zidane","Ronaldo Nazário","Luka Modrić","Karim Benzema","Sergio Ramos","Luis Suárez","Robert Lewandowski","Kevin De Bruyne","Harry Kane","Gareth Bale","Antoine Griezmann","Vinícius Júnior","Jude Bellingham","Lamine Yamal","Wayne Rooney","Kaká","Babar Azam","Shahid Afridi","Rashid Khan","David Warner","Steve Smith","Pat Cummins","Ben Stokes","Joe Root","Kane Williamson","Shubman Gill","Rishabh Pant","KL Rahul","Suryakumar Yadav","Gautam Gambhir","Virender Sehwag","Rahul Dravid","Kapil Dev","Mahesh Babu","Chiranjeevi","Mohanlal","Mammootty","Dulquer Salmaan","Fahadh Faasil","Nani","Anushka Shetty","Vijay Deverakonda","Michael Jordan","LeBron James","Roger Federer","Rafael Nadal","Novak Djokovic","Mike Tyson","Muhammad Ali","The Undertaker","Charles Leclerc","Fernando Alonso","Thomas Edison","Nikola Tesla","Stephen Hawking","Nelson Mandela","Abraham Lincoln","Subhas Chandra Bose","K. Kamaraj","Ed Sheeran","Eminem","Shakira","Ariana Grande","Arijit Singh","Yuvan Shankar Raja"],["Sasikumar","Siddharth","R. Sarathkumar","Prabhu","K. S. Ravikumar","Pa. Ranjith","Gautham Vasudev Menon","Andrea Jeremiah","Aishwarya Rajesh","Radhika Sarathkumar","K. Bhagyaraj","Parthiban","Bala","Karthik Subbaraj","Mari Selvaraj","H. Vinoth","Samuthirakani","Bobby Simha","K. Balachander","Bharathiraja","Gemini Ganesan","Manorama","T. R. Rajendar","Jennifer Lawrence","Samuel L. Jackson","Denzel Washington","Heath Ledger","Joaquin Phoenix","Ben Affleck","Margot Robbie","Zendaya","Timothée Chalamet","Robert Pattinson","Mark Ruffalo","Paul Rudd","Elizabeth Olsen","Benedict Cumberbatch","Tom Hiddleston","Natalie Portman","Anne Hathaway","Emma Stone","Meryl Streep","Kate Winslet","Matt Damon","Bruce Willis","Nicolas Cage","Adam Sandler","Daniel Craig","Harrison Ford","Al Pacino","Robert De Niro","Anushka Sharma","Ajay Devgn","Shahid Kapoor","Saif Ali Khan","Sunny Deol","Bobby Deol","John Abraham","Tiger Shroff","Shraddha Kapoor","Kajol","Madhuri Dixit","Sridevi","Irrfan Khan","Nawazuddin Siddiqui","Govinda","Andrés Iniesta","Xavi Hernández","Son Heung-min","Eden Hazard","Paul Pogba","Bruno Fernandes","Phil Foden","Bukayo Saka","Rodri","Virgil van Dijk","Manuel Neuer","Gianluigi Buffon","Iker Casillas","Andrea Pirlo","Paolo Maldini","Thierry Henry","Didier Drogba","Sadio Mané","Toni Kroos","Thomas Müller","Mesut Özil","Ángel Di María","Sergio Agüero","Roberto Carlos","Fernando Torres","Luis Figo","Steven Gerrard","Frank Lampard","Arjen Robben","Robin van Persie","Carles Puyol","Gerard Piqué","Cole Palmer","Yashasvi Jaiswal","Sourav Ganguly","Anil Kumble","Harbhajan Singh","Zaheer Khan","Irfan Pathan","Mohammed Shami","Mohammed Siraj","Kuldeep Yadav","Sanju Samson","Ruturaj Gaikwad","Shreyas Iyer","Jos Buttler","Trent Boult","Mitchell Starc","Glenn Maxwell","Faf du Plessis","Kumar Sangakkara","Muttiah Muralitharan","Lasith Malinga","Wasim Akram","Brian Lara","Ricky Ponting","Shane Warne","Sunil Gavaskar","Shikhar Dhawan","Dinesh Karthik","Shoaib Akhtar","Brett Lee","Andre Russell","Rana Daggubati","Pawan Kalyan","Nagarjuna Akkineni","Puneeth Rajkumar","Kiccha Sudeep","Rishab Shetty","Prithviraj Sukumaran","Tovino Thomas","Nivin Pauly","Manju Warrier","Serena Williams","Conor McGregor","Khabib Nurmagomedov","Brock Lesnar","PV Sindhu","Neeraj Chopra","Sebastian Vettel","Lando Norris","Carlos Sainz Jr.","Ayrton Senna","Magnus Carlsen","Viswanathan Anand","D. Gukesh","Kimi Räikkönen","Oscar Piastri","George Russell","Galileo Galilei","Charles Darwin","Marie Curie","Alexander Graham Bell","C. V. Raman","Srinivasa Ramanujan","Martin Luther King Jr.","Jawaharlal Nehru","Mother Teresa","Queen Elizabeth II","Napoleon Bonaparte","Bhagat Singh","Periyar E. V. Ramasamy","Beyoncé","Rihanna","Adele","Bruno Mars","Lady Gaga","Billie Eilish","The Weeknd","Shreya Ghoshal","Sid Sriram","Harris Jayaraj","Freddie Mercury","Lata Mangeshkar","Devi Sri Prasad"]];
-const recognition=new Map(recognitionPools.flatMap((list,tier)=>list.map(name=>[name,tier])));
-for(const p of people)p.playTier=recognition.get(p.name)??3;
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function distance(a,b){let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]!==b[j-1]));r=n;}return r[b.length];}
 function search(query,allowed=people,limit=24){const q=normalize(query),compact=q.replace(/ /g,'');if(!q)return allowed.slice(0,limit);return allowed.map(p=>{const name=normalize(p.name),a=normalize(p.aliases),all=name+' '+a,words=all.split(' '),ncompact=name.replace(/ /g,'');const score=name===q?0:a===q?1:name.startsWith(q)?2:words.some(w=>w.startsWith(q))?3:all.includes(q)||ncompact.includes(compact)||a.replace(/ /g,'').includes(compact)?4:q.length>=3&&words.some(w=>Math.abs(w.length-q.length)<=2&&distance(w,q)<=(q.length>=6?2:1))?5:99;return {p,score};}).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.p.name.localeCompare(b.p.name)).slice(0,limit).map(x=>x.p);}
