@@ -2,8 +2,8 @@
 'use strict';
 const randomInt=n=>{if(!Number.isSafeInteger(n)||n<1||n>4294967296)throw Error('Invalid range');const a=new Uint32Array(1),max=Math.floor(4294967296/n)*n;do{globalThis.crypto.getRandomValues(a)}while(a[0]>=max);return a[0]%n;};
 function shuffle(list,rng=randomInt){const a=[...list];for(let i=a.length-1;i>0;i--){const j=rng(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
-function settings(stage,depth,total=700){const t=depth===1?1:stage/(depth-1);return {seconds:Math.round((120+180*t)/5)*5,tier:t===1?2:t===0?0:1,options:t===1?total:t===0?10:stage===depth-2?20:15,increment:5};}
-const tierLabels=['Very easy','Easy','Medium','Catalogue only'];
+function settings(stage,depth,total=220){const t=depth===1?1:stage/(depth-1);return {seconds:Math.round((120+180*t)/5)*5,tier:t===1?2:t===0?0:1,options:t===1?total:t===0?10:stage===depth-2?20:15,increment:5};}
+const tierLabels=['Very easy','Easy','Medium'];
 function stageName(stage,depth){const left=depth-stage;return left===1?'Grand final':left===2?'Semifinals':left===3?(depth===3?'Qualifiers / quarterfinals':'Quarterfinals'):`Round ${stage+1}`;}
 function bracket(ids,rng=randomInt){if(ids.length<2||ids.length>16||new Set(ids).size!==ids.length)throw Error('2–16 unique players required');const depth=Math.ceil(Math.log2(ids.length)),size=2**depth,bye=size-ids.length,order=shuffle(ids,rng);const first=[];let i=0;for(let j=0;j<size/2;j++){first.push(j<bye?[order[i++],null]:[order[i++],order[i++]]);}const placed=shuffle(first,rng);const stages=Array.from({length:depth},(_,s)=>Array.from({length:size/(2**(s+1))},(_,j)=>({id:`${s}-${j}`,stage:s,index:j,players:s===0?placed[j]:[null,null],status:'waiting',winner:null,reason:null})));for(const m of stages[0])if(m.players[1]===null||m.players[0]===null){m.status='bye';m.winner=m.players[0]||m.players[1];}for(const m of stages[0])if(m.winner&&depth>1)stages[1][Math.floor(m.index/2)].players[m.index%2]=m.winner;return stages;}
 class Tournament{
