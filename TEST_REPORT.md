@@ -4,3 +4,10 @@
 - Browser integration: a five-player tournament completed four matches and produced a champion using five mobile-sized browser frames and a test-only in-memory network adapter. No JavaScript errors were reported in that successful run. The screenshots are from this test, not a live network session.
 - A subsequent browser run that attempted to additionally exercise automatic timed advancement did not finish before the test execution timeout. Automatic advancement is implemented, but this end-to-end timer path has not been independently verified.
 - Real PeerJS cloud signaling, WebRTC connections across different mobile networks and GitHub Pages deployment have not been tested in this environment. Test these on actual devices before relying on the game for a tournament.
+
+## V2 verification
+
+- The expanded data and engine were checked against the original catalogue: all 500 previous IDs, names and tiers retained; 700 unique IDs and names; 120 football players.
+- All 18 existing and added engine test bodies passed in a JavaScript sandbox with deterministic Web Crypto and assertion shims. This verifies the engine logic, not an actual Node/browser/network run.
+- Additional exhaustive bracket/readiness checks passed for all room sizes from 2 to 16, including an offline player blocking kickoff, reconnect and stale draw cancellation.
+- App and portrait scripts parsed without JavaScript syntax errors. Browser integration harness updated for unanimous readiness; the revised browser harness and live multiplayer have not yet been executed here. Photo coverage depends on the separate repository import workflow and must be checked after its execution.
