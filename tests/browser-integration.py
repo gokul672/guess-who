@@ -12,7 +12,7 @@ with sync_playwright() as p:
  page.set_content('''<style>body{margin:0}iframe{width:390px;height:844px;border:0;display:none}</style><script>window.buses=[];window.TestBus=class{constructor(){buses.push(this)}postMessage(data){for(const b of buses)if(b!==this)setTimeout(()=>b.onmessage?.({data}),0)}close(){buses=buses.filter(x=>x!==this)}}</script><div id="frames"></div>''')
  html=(D/'index.html').read_text()
  html=re.sub(r'<script defer src="[^\"]+"></script>','',html)
- html=html.replace('<link rel="stylesheet" href="style.css?v=2.1">','<style>'+(D/'style.css').read_text()+'</style>')
+ html=html.replace('<link rel="stylesheet" href="style.css?v=2.2">','<style>'+(D/'style.css').read_text()+'</style>')
  html=html.replace('</body>','<script>'+(D/'tests/mock-peer.js').read_text()+'</script>'+''.join('<script>'+(D/f).read_text()+'</script>' for f in ['data.js','engine.js','portraits.js','app.js'])+'</body>')
  frames=[]
  def new(name):
