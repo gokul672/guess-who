@@ -16,3 +16,7 @@
 
 - All 19 engine test bodies passed using the JavaScript sandbox's assertion and deterministic crypto shims, including every room size, curated recognition tiers and unchanged clocks. Verified 93 / 117 / 181 assigned-name pools and 700 total names.
 - Portrait fallback and app JavaScript syntax checked. Online image requests and updated UI require real-browser verification; the local manifest was empty at the time the update was prepared.
+
+## V2.2 verification
+
+All 18 updated engine test bodies passed with deterministic crypto and assertion shims, including every room size from 2 to 16, category restrictions, tier assignments, aliases, final candidate count and existing tournament logic. Full browser multiplayer and portrait loading remain to be verified on devices.
