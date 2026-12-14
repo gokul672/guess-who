@@ -32,7 +32,7 @@ Clock values are **per player**, not per match. Final is always 5 minutes; for a
 | 3 | 2:00 → 3:30 → 5:00 |
 | 4 | 2:00 → 3:00 → 4:00 → 5:00 |
 
-The first non-final stage has 10 options, an additional intermediate stage 15, and the semifinals 20 if not the first stage. The final allows search across the full 700-name catalogue. Both target names come from the same stage difficulty tier. Difficulty is curated by approximate name recognition (subjective, not based on a measured ranking); celebrities are not repeated as assigned secrets in a tournament unless the available tier is exhausted. Each player sees the same candidate pool in early rounds. Celebrity portraits appear on own identity cards, search results, spectator and result cards when a licensed asset is available; initials are shown otherwise.
+The first non-final stage has 10 options, an additional intermediate stage 15, and the semifinals 20 if not the first stage. The final allows search across the full 220-name curated catalogue. Both target names come from the same stage difficulty tier. Difficulty is curated by approximate name recognition (subjective, not based on a measured ranking); celebrities are not repeated as assigned secrets in a tournament unless the available tier is exhausted. Each player sees the same candidate pool in early rounds. Celebrity portraits appear on own identity cards, search results, spectator and result cards when a licensed asset is available; initials are shown otherwise.
 
 ## Connectivity and recovery
 
@@ -45,7 +45,7 @@ The first non-final stage has 10 options, an additional intermediate stage 15, a
 
 - `index.html`: application shell and pinned PeerJS CDN script.
 - `style.css`: responsive dark game UI.
-- `data.js`: 700-name catalogue, categories, difficulty tiers, aliases and fuzzy search.
+- `data.js`: 220-name curated catalogue, categories, difficulty tiers, aliases and fuzzy search.
 - `engine.js`: tournament brackets, clocks, guesses, privacy-filtered state, scoring and advancement.
 - `app.js`: rendering, host/guest networking, lobby, controls, reconnection and state sync.
 - `test-engine.cjs`: engine tests using Node.js built-in test runner.
@@ -70,3 +70,7 @@ Optional: `pip install playwright`, install Chromium via `playwright install chr
 - First non-final stage uses 93 explicitly curated very familiar personalities, intermediate stages 117 familiar personalities, and the final 181 moderately challenging, recognizable personalities. The remaining 309 are catalogue-only, never assigned as secret identities. All 700 names remain searchable in the final. Round clocks and readiness are unchanged.
 - When the local photo manifest does not contain a usable portrait, the browser requests a free page image for an exact Wikipedia identity, checks category and disambiguation, and validates the source and license against Wikimedia Commons. It displays the attributed Commons thumbnail directly and caches the metadata for the browser session. Local images take precedence. Missing/blocked photos retain initials. Runtime credit links appear below the game. This fallback depends on internet access and Wikimedia availability; it is not a verified 700-photo local collection.
 - The importer now rebases its photo-only commit before pushing, to avoid a gameplay update racing the image import. Version 2.1 rooms are isolated from earlier clients; refresh all devices.
+
+## V2.2: familiar personalities only
+
+The active catalogue now contains 220 names: 68 Kollywood actors, 68 familiar Hollywood/Marvel actors, 63 cricket stars and 21 major business figures. The three recognition tiers contain 67, 76 and 77 names respectively. Other categories are excluded from selection and search. Existing IDs and portrait files are retained where applicable. All 220 names are searchable in the final; clocks, readiness and tournament rules are unchanged. Refresh all browsers before starting a V2.2 room.
