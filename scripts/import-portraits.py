@@ -51,6 +51,7 @@ OVERRIDES = {
     "Yuvan Shankar Raja": "Yuvan Shankar Raja", "Velu Nachiyar": "Velu Nachiyar",
 }
 PATTERNS = {
+    "Business figures": r"business|entrepreneur|investor|executive|industrialist|founder|philanthropist|engineer|billionaire|computer scientist",
     "Tamil cinema": r"actor|actress|director|screenwriter|film|composer|comedian|singer",
     "Bollywood": r"actor|actress|director|film|composer|comedian|singer",
     "Other Indian cinema": r"actor|actress|director|film|composer|comedian|singer",
