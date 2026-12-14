@@ -2,7 +2,7 @@
 
 The game stores resized WebP derivatives of Wikimedia Commons images; source and licensing information are listed below. Portraits of historical people may be artworks or statues rather than photographs.
 
-Verified image records: 21 / 700.
+Verified image records: 30 / 700.
 
 | Celebrity | Original source / author | License | Changes |
 |---|---|---|---|
@@ -27,3 +27,12 @@ Verified image records: 21 / 700.
 | Ranveer Singh | [File:Ranveer Singh in 2023 (1) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Ranveer_Singh_in_2023_(1)_(cropped).jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
 | Priyanka Chopra Jonas | [File:Priyanka Chopra at Bulgary launch, 2024 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Priyanka_Chopra_at_Bulgary_launch,_2024_(cropped).jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
 | Kareena Kapoor Khan | [File:Kareena Kapoor Khan in 2023 (1) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Kareena_Kapoor_Khan_in_2023_(1)_(cropped).jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Kajol | [File:Kajol in October 2021.jpg](https://commons.wikimedia.org/wiki/File:Kajol_in_October_2021.jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Hema Malini | [File:Hema Malini's 75th birthday celebration.jpg](https://commons.wikimedia.org/wiki/File:Hema_Malini%27s_75th_birthday_celebration.jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Rajesh Khanna | [File:Rajesh Khanna Profile.jpg](https://commons.wikimedia.org/wiki/File:Rajesh_Khanna_Profile.jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Rishi Kapoor | [File:Rishi Kapoor.jpg](https://commons.wikimedia.org/wiki/File:Rishi_Kapoor.jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Irrfan Khan | [File:Irrfan Khan May 2015 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Irrfan_Khan_May_2015_(cropped).jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Manoj Bajpayee | [File:Manoj Bajpai.jpg](https://commons.wikimedia.org/wiki/File:Manoj_Bajpai.jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Randeep Hooda | [File:Randeep Hooda promote Old Spice.jpg](https://commons.wikimedia.org/wiki/File:Randeep_Hooda_promote_Old_Spice.jpg) — Bollywood Hungama | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | Resized, converted to WebP |
+| Taapsee Pannu | [File:Taapsee Pannu in March 2022.jpg](https://commons.wikimedia.org/wiki/File:Taapsee_Pannu_in_March_2022.jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
+| Shefali Shah | [File:Shefali2022 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Shefali2022_(cropped).jpg) — Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Resized, converted to WebP |
